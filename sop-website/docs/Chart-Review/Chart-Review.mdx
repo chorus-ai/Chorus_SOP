@@ -1,6 +1,13 @@
-# Standard Operating Procedure for Chart Review #
+---
+title: Standard Operating Procedure for Chart Review
+id: SOP-FCR
+description:  How to review an ICU chart and record concept labels in REDCap, for chart reviewers and point persons at all participating sites.
+---
 
-How to review an ICU chart and record concept labels in REDCap, for chart reviewers and point persons at all participating sites.
+
+# Approved
+
+# Standard Operating Procedure for Chart Review
 
 |VERSION|SUPERSEDES|EFFECTIVE|OWNER|
 |---|---|---|---|
@@ -36,9 +43,9 @@ Each survey has its own concept set. **Confirm the patient's age category before
 
 |SURVEY|AGE AT ICU ADMISSION|CONCEPTS|
 |---|---|---|
-|Adult|16 years and over|9|
-|Pediatric|29 days to 18 years|11|
-|Neonatal|28 days and under|9|
+|Adult|	On or after the 18th birthday |9|
+|Pediatric| 	At least 28 days old and before the 18th birthday |11|
+|Neonatal|	From birth to less than 28 days old |9|
 
 CORRECTION IN THIS VERSION  
 SOP 1.44 stated that reviewers assess **8** concepts for adults. The current adult survey contains **9** **(nine)**: sepsis, acute decompensated heart failure, acute kidney injury, delirium, atrial fibrillation, seizure, shock, stroke, and cardiac arrest. Cardiac arrest was omitted from the previous count and from the workflow figure.
@@ -51,7 +58,7 @@ SOP 1.44 stated that reviewers assess **8** concepts for adults. The current adu
 |EHR|Electronic health record: the digital chart containing history, diagnoses, orders, notes, imaging and results.|
 |Concept|One clinical condition or event the survey asks you to adjudicate (e.g. sepsis, stroke).| 
 |Silver label|A concept label derived from chart review, used to train or evaluate models in place of a definitive reference standard.|
-|Index ICU stay|The single ICU admission identified by the VISIT_OCCURRENCE_ID you were given. All answers refer to this stay only.|
+|Index ICU stay| The ICU episode assigned for this review within the supplied hospital visit. Use this episode to anchor age, event timing and concept labels. Apply the specified pre-ICU look-back windows where a criterion calls for them. |
 |Day since admission|Calendar-day difference between the date of ICU admission and the date of the event. Same calendar day = 0. See section H.3.| 
 |Concept gate|The first question of each concept (YES/NO/I am not sure) which determines whether the detailed questions appear.|
 |Agreement question|The question near the end of each concept asking whether you agree with the label the survey has provisionally derived. See section I.1.|
@@ -82,6 +89,8 @@ On receiving research identifiers (study_id and visit_occurrence_id) from the Da
 
 If a CR cannot locate a patient, report it to the PP, who notifies the Data Phenotyping Team so that replacement identifiers can be issued from the enriched cohort. **Do not substitute a different patient on your own initiative.**
 
+If the visit contains multiple ICU admissions, the PP confirms the assigned episode using an ICU-specific identifier or its admission and discharge boundaries in the local record. A mapped visit_detail_id may be used when it identifies that episode. If the assignment is ambiguous, ask the Data Phenotyping Team to identify the sampled episode before starting the review. Keep local identifiers and calendar dates in the approved site records described in section G.
+
 **E.2 Materials and time** 
 
  - The chart open in your EHR  
@@ -94,6 +103,8 @@ Allow approximately up to **60 minutes for your first chart**. Later charts are 
 **E.3 Training**
 
 The PP reviews the survey end to end before training, then walks each CR through the gate structure, the timing convention (H.3), and the concept adjudication rules (section I). CRs should complete at least one supervised practice chart before working independently.
+
+Before training, the site PP obtains the current adult, pediatric and neonatal survey links or access instructions from the Data Phenotyping Team. The PP provides each reviewer with the route for the assigned instrument and helps resolve access or permission issues.
 
  ## F. Chart allocation and volume ##
 
@@ -132,8 +143,8 @@ Enter only the Patient Study ID and Visit Occurrence ID issued by CHoRUS. **Do n
 
 **H.1 Order of work**
 
-1.	Open the survey and enter your institution, reviewer ID, Patient Study ID and Visit Occurrence ID.
-2.	Confirm the patient’s age category. If it does not match the survey, stop and switch to the correct one.
+1. Confirm the patient’s age at the index ICU admission using section B. Open the corresponding survey through the access route supplied by your PP.
+2. Verify the instrument name and version before entering your institution, reviewer ID, Patient Study ID and Visit Occurrence ID. If the instrument is incorrect or inaccessible, contact the PP before entering data.
 3.	Record the ICU admission **time**: the time of the first vital sign recorded in the ICU, in 24-hour format (e.g. 23:06). Write the admission date on your date log, not in the survey.
 4.	Read the **discharge summary** (or the final day of documentation) and tick every concept you noticed.
 5.	Work through each concept in order.
@@ -169,9 +180,9 @@ SOP 1.44 described this calculation as "2300 − 0500 = 1800, applied to 2400 �
 
 **H.4  When you cannot answer**  
 Answer in this order of preference:  
-7.	If the question offers an explicit **"not documented"**, **"not assessable"** or **"unable to determine"** option, **choose it**. These are informative answers about EHR quality, not failures.    
-8.	If no such option exists and the question genuinely does not apply, **leave it blank**. Blanks are flagged for us to review as possible design flaws.    
-9.	**Never guess.** A guess is less useful than an explicit "not documented", and it is not recoverable in analysis.  
+1. If the question offers an explicit **"not documented"**, **"not assessable"** or **"unable to determine"** option, **choose it**. These are informative answers about EHR quality, not failures.    
+2. If no such option exists and the question genuinely does not apply, **leave it blank**. Blanks are flagged for us to review as possible design flaws.    
+3. **Never guess.** A guess is less useful than an explicit "not documented", and it is not recoverable in analysis.  
 
 **H.5  Saving and resuming**  
 You do not have to finish in one sitting. Use **Save & Return Later**; REDCap issues a **return code**.
@@ -180,10 +191,11 @@ WRITE THE RETURN CODE DOWN
 It cannot be recovered for you. Without it, a partially completed review is lost and the chart must be re-reviewed from the beginning.
 
 **H.6  One submission per ICU stay**  
-Each submission covers exactly one Visit Occurrence ID. When reviewing several charts, submit and then start a fresh survey for each.
+Complete one submission per assigned ICU episode. Enter the Patient Study ID and Visit Occurrence ID supplied for that assignment. If two assigned episodes share those identifiers, the PP confirms with the Data Phenotyping Team how REDCap will distinguish the submissions before either is entered.
 
-**H.7  Timing fields you may ignore**  
-Each concept begins with a field asking you to press **"Now"**. Click it and continue. It records how long review takes and is unrelated to the patient. Elapsed times are not visible to CRs.
+### H.7 Start the review timer for each concept
+
+At the start of each concept, click **Now** and continue with the review. REDCap uses this timestamp to measure review time. Elapsed review time is hidden from reviewers. Enter patient event timing separately as described in H.3.
 
 ## I. Concept adjudication rules (added onto the version 2.0) ##
 
@@ -194,16 +206,21 @@ Near the end of each concept the survey proposes a provisional label and asks wh
  - **YES**: the chart genuinely supports the concept.
  - **NO**: the trigger criteria fired, but reading the whole chart you judge the concept absent.
 
-Disagreements are expected and are among the most valuable data collected: the study measures exactly where rule-based phenotyping diverges from clinician judgment. Answer honestly rather than deferring to the system, score the confidence question low, and explain in free text.
+If you disagree with the provisional label, explain which chart findings support your judgment in the free-text field. Rate how certain you are of your own judgment on the 1-5 scale in J.1. Use the full scale for both agreement and disagreement.
 
 **I.2  Acute kidney injury**  
+
+**Scope.** The criteria and baseline hierarchy below apply to the adult and pediatric surveys. If the neonatal survey includes an AKI item, follow its neonatal-specific instructions. If those instructions do not specify the creatinine reference and urine-output threshold and duration, refer that item to the PP for clarification by the Data Phenotyping Team. Continue reviewing the other concepts.
+
 The three AKI questions are the three **KDIGO criteria**. AKI is present if **any one** is met. You do not need all three.
 
 |CRITERION|RULE|
 |---|---|
-|Creatinine, 48 h|Rolling 48-hour window across the **whole** ICU stay; include ED and floor values in the look-back. YES if any pair of values less than 48 h apart rises by **≥ 0.3 mg/dL**.|
-|Creatinine, ratio|**Peak** creatinine of the stay ÷ baseline. YES if **≥ 1.5.** This is a ratio — divide, do not subtract. It is not 1.5 mg/dL.|
-|Urine output|Use the flowsheet’s own 6-hour blocks ÷ **admission** weight (actual, unadjusted). YES if any block is **\< 3 mL/kg**. If a block is borderline (3.0–3.6), check the adjacent rolling window. If not recorded, choose "not assessable".|
+| **Creatinine, absolute rise within 48 h** | Review serum creatinine throughout the ICU stay. For each ICU measurement, compare the value with earlier measurements collected up to and including 48 hours before it. Include emergency department and ward values in that window. Select **YES** if the later value exceeds any earlier value in the window by **≥ 0.3 mg/dL**. |
+| **Creatinine, ratio to baseline within 7 days** | Divide each ICU serum creatinine value by the patient’s baseline serum creatinine. Select **YES** if the ratio is **≥1.5** and serial measurements or the documented clinical course support that the rise occurred within the preceding **7 days**. An older baseline may be used if the chart supports that timing. If timing is inferred, record the supporting evidence. |
+| **Urine output** | Assess all complete, documented 6-hour windows that can be reconstructed during the index ICU stay, including windows crossing flowsheet block boundaries. Divide the total urine volume in each window by actual ICU admission weight (kg). Select **YES** if any total is **&lt; 3 mL/kg over 6 hours** (mean **&lt; 0.5 mL/kg/h**). Exactly 3.0 mL/kg does not qualify. |
+
+A documented total covering exactly 6 hours can establish a positive result even if hourly values are unavailable. Use only intervals with documented coverage. A blank entry does not establish zero output. If any evaluable window qualifies, select **YES**. Select **NO** only when coverage is sufficient to exclude a qualifying window. If admission weight is unavailable, or gaps or fixed-block totals prevent a determination, select **not assessable** for urine output. Assess the creatinine criteria independently.
 
 **Baseline creatinine**, in order of preference: lowest outpatient value 7–365 days before admission; failing that, the lowest value recorded at any point during this hospitalization, including ED and ICU. Use the nadir of the whole stay. If the patient arrived in AKI and recovered, the post-recovery value is the truer baseline. **Do not back-calculate from an assumed eGFR.** Record which sources you used in the field provided.
 
@@ -253,8 +270,8 @@ The Data Phenotyping Team holds office hours for 20-30 minutes at the start of t
 Individual sites may request a separate meeting to review progress. Schedule via the PP.
 
 **K.3  Escalation path**  
-10.	**CR → PP** for anything about a specific chart: an identifier that cannot be matched, a concept that cannot be classified, a question whose intent is unclear.  
-11.	**PP → Data Phenotyping Team** for anything affecting the instrument or the cohort: a suspected logic error, a missing answer option, a need for replacement identifiers.  
+1. **Chart Reviewer → Point Person.** Refer questions about an individual chart, including an unmatched identifier, a concept that cannot be classified, or an unclear survey question.
+2. **Point Person → Data Phenotyping Team.** Escalate issues affecting the instrument or cohort, including a suspected logic error, a missing response option, or a request for replacement identifiers.
 
 **Do not resolve recurring ambiguities site by site.** Questions asked more than once are answered centrally and added to the reviewer guidance, so that every site answers them the same way. Contact: Joo Yoon (yoonjh@upmc.edu). 
 
@@ -277,5 +294,3 @@ M.2  Change log
 |2.0|Oct 16, 2026|Restructured into sections A to M; duplicate section E.3 resolved. Corrected concept count from 8 to 9. Rewrote the timing worked example to match the corrected interval formula. Added section G (privacy), section I (concept adjudication rules for AKI, atrial fibrillation, seizure, and the agreement question), section J.4 (PP quality checks) and K.3 (escalation path). Added guidance on "not assessable" versus blank, and on Save & Return Later. Other small rules and housekeeping items added/modified.|
 |1.44|Apr 15, 2026|Branching logic corrected for sep_y_v3, adhf_y_v3, afib_y_v3. Functional status questions gained an option for patients who died during the ICU stay.|
 |1.43|-|Previous baseline version.|
-
-
